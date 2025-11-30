@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>3rd Anniversary Quiz ❤️‍🩹</title>
+<style>
+  body {
+    font-family: 'Arial', sans-serif;
+    text-align: center;
+    background: #ffe6f0;
+    color: #ff0066;
+    padding: 40px;
+    overflow-x: hidden;
+  }
+  h1 {
+    font-size: 2em;
+    margin-bottom: 20px;
+  }
+  button {
+    padding: 10px 20px;
+    margin: 10px;
+    font-size: 1em;
+    background: #ff66a3;
+    border: none;
+    border-radius: 10px;
+    color: white;
+    cursor: pointer;
+  }
+  button:hover {
+    background: #ff3385;
+  }
+  .question {
+    margin-bottom: 20px;
+  }
+  #confession {
+    display: none;
+    font-size: 1.2em;
+    margin-top: 20px;
+    color: #ff3399;
+    position: relative;
+    z-index: 2;
+  }
+  .heart {
+    position: absolute;
+    font-size: 24px;
+    animation: floatUp 3s linear forwards;
+  }
+  @keyframes floatUp {
+    0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(-600px) rotate(360deg); opacity: 0; }
+  }
+</style>
+</head>
+<body>
+
+<h1>🥹 Happy 3rd Anniversary, Baby 🥹</h1>
+<div id="quiz">
+  <div class="question" id="q1">
+    <p>Do you love me more today than yesterday?</p>
+    <button onclick="nextQuestion('q1','q2')">Yes 💗</button>
+    <button onclick="nextQuestion('q1','q2')">Of course 💖</button>
+    <button onclick="nextQuestion('q1','q2')">A LOT 🩷</button>
+  </div>
+
+  <div class="question" id="q2" style="display:none;">
+    <p>Do you love me more than all the annoying things I do?</p>
+    <button onclick="nextQuestion('q2','q3')">Yes 😚</button>
+    <button onclick="nextQuestion('q2','q3')">Yes 😭</button>
+    <button onclick="nextQuestion('q2','q3')">Still yes 😤</button>
+  </div>
+
+  <div class="question" id="q3" style="display:none;">
+    <p>Do you love me more than your food?</p>
+    <button onclick="nextQuestion('q3','q4')">Yes 🍕</button>
+    <button onclick="nextQuestion('q3','q4')">Yes 🍛</button>
+    <button onclick="nextQuestion('q3','q4')">Yesss 🍗</button>
+  </div>
+
+  <div class="question" id="q4" style="display:none;">
+    <p>Do you want me forever?</p>
+    <button onclick="nextQuestion('q4','q5')">Yes 🫵🏼❄️</button>
+    <button onclick="nextQuestion('q4','q5')">Yes 🫶🏻</button>
+    <button onclick="nextQuestion('q4','q5')">YES 👀</button>
+  </div>
+
+  <div class="question" id="q5" style="display:none;">
+    <p>Are you ready for my 3-year anniversary confession?</p>
+    <button onclick="finishQuiz()">Yes 🌸</button>
+    <button onclick="finishQuiz()">Yes 🥹</button>
+    <button onclick="finishQuiz()">YES BABY ❤️‍🩹</button>
+  </div>
+</div>
+
+<div id="confession">
+  <p>Baby… for three years you’ve been my comfort, my safe place, my headache, my peace, my happiness… all in one. 🥹🌸</p>
+  <p>Every time I look at you, my heart just goes “that’s my person.” 💖</p>
+  <p>I love the way you talk, smile, laugh, get jealous, get excited, get annoyed… everything. 🫶🏻</p>
+  <p>And after 3 years… I’m still falling for you again and again.</p>
+  <p><strong>My final answer:</strong> I choose you. Today. Tomorrow. And every day after this. ❤️‍🩹❄️</p>
+</div>
+
+<script>
+function nextQuestion(current, next) {
+  document.getElementById(current).style.display = "none";
+  document.getElementById(next).style.display = "block";
+}
+
+function finishQuiz() {
+  document.getElementById('quiz').style.display = "none";
+  document.getElementById('confession').style.display = "block";
+  createHearts();
+}
+
+function createHearts() {
+  for(let i=0;i<30;i++){
+    const heart = document.createElement('div');
+    heart.className = 'heart';
+    heart.innerText = '❤️‍🩹';
+    heart.style.left = Math.random() * window.innerWidth + 'px';
+    heart.style.animationDuration = (2 + Math.random()*3) + 's';
+    heart.style.fontSize = (20 + Math.random()*30) + 'px';
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 3000);
+  }
+  // optional extra hearts every second
+  setInterval(() => {
+    const heart = document.createElement('div');
+    heart.className = 'heart';
+    heart.innerText = '💖';
+    heart.style.left = Math.random() * window.innerWidth + 'px';
+    heart.style.animationDuration = (2 + Math.random()*3) + 's';
+    heart.style.fontSize = (20 + Math.random()*30) + 'px';
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 3000);
+  }, 500);
+}
+</script>
+
+</body>
+</html>
